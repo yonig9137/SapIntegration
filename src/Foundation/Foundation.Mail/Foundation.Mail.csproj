@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+    <RootNamespace>Foundation.Mail</RootNamespace>
+    <PackageId>Grn.Foundation.Mail</PackageId>
+    <Description>Small SMTP mail sender shared by logging alerts and mail tasks.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Config\Foundation.Config.csproj" />
+  </ItemGroup>
+</Project>

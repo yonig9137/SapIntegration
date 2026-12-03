@@ -1,0 +1,30 @@
+<Project>
+  <!--
+    SAP interop wiring. Applies only to projects with <UseSapInterop>true</UseSapInterop>.
+    Expected layout:  Interop\{SapVersion}\{SapPlatform}\SAPbobsCOM.dll (and SAPbouiCOM.dll for UI projects)
+  -->
+  <PropertyGroup Condition="'$(UseSapInterop)' == 'true'">
+    <PlatformTarget>$(SapPlatform)</PlatformTarget>
+    <DefineConstants>$(DefineConstants);SAP_V$(SapVersion.Replace('.', '_'))</DefineConstants>
+    <SapInteropFolder>$(InteropRoot)$(SapVersion)\$(SapPlatform)\</SapInteropFolder>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UseSapInterop)' == 'true'">
+    <Reference Include="SAPbobsCOM">
+      <HintPath>$(SapInteropFolder)SAPbobsCOM.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseSapInterop)' == 'true' And '$(UseSapUi)' == 'true'">
+    <Reference Include="SAPbouiCOM">
+      <HintPath>$(SapInteropFolder)SAPbouiCOM.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckSapInterop" BeforeTargets="ResolveAssemblyReferences" Condition="'$(UseSapInterop)' == 'true'">
+    <Error Condition="!Exists('$(SapInteropFolder)SAPbobsCOM.dll')"
+           Text="SAP interop not found: $(SapInteropFolder)SAPbobsCOM.dll. Copy the SAP DI API interop for version $(SapVersion) / $(SapPlatform) to that folder." />
+  </Target>
+</Project>

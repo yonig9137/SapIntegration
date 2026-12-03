@@ -1,0 +1,35 @@
+<Project>
+  <!--
+    Shared build settings for every project in the solution.
+
+    SAP version and platform are chosen once for the whole solution:
+      - from the Solution Configuration in Visual Studio (e.g. Release-SAP10-x64), or
+      - from the command line: dotnet build -p:SapVersion=10 -p:SapPlatform=x64
+    Only projects that set <UseSapInterop>true</UseSapInterop> get the SAP references
+    (see Directory.Build.targets). All other projects ignore these values.
+  -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Company>GRN</Company>
+    <Authors>GRN</Authors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- SAP version / platform (defaults, overridden by solution configuration or command line) -->
+  <PropertyGroup>
+    <SapVersion Condition="'$(SapVersion)' == ''">10</SapVersion>
+    <SapPlatform Condition="'$(SapPlatform)' == ''">x64</SapPlatform>
+    <InteropRoot>$(MSBuildThisFileDirectory)Interop\</InteropRoot>
+  </PropertyGroup>
+
+  <!-- Solution configurations named like Release-SAP10-x64 / Debug-SAP93-x86 set the SAP values -->
+  <PropertyGroup Condition="$(Configuration.Contains('-SAP'))">
+    <_SapPart>$(Configuration.Substring($([MSBuild]::Add($(Configuration.IndexOf('-SAP')), 4))))</_SapPart>
+    <SapVersion>$(_SapPart.Split('-')[0])</SapVersion>
+    <SapPlatform>$(_SapPart.Split('-')[1])</SapPlatform>
+  </PropertyGroup>
+</Project>

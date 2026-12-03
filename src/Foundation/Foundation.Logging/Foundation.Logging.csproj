@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+    <RootNamespace>Foundation.Logging</RootNamespace>
+    <PackageId>Grn.Foundation.Logging</PackageId>
+    <Description>Generic log: Start/Header/Line/Warning/Error/Summary lines to file, table and console, linked error file, summary and critical mails, ILogger adapter.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Data\Foundation.Data.csproj" />
+    <ProjectReference Include="..\Foundation.Mail\Foundation.Mail.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Tests" />
+  </ItemGroup>
+</Project>
